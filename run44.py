@@ -441,10 +441,10 @@ if __name__ == "__main__":
 
     stop_event = Event()
     p_vis = Process(target=vision_worker, args=(frame_queue, result_queue, stop_event), daemon=True)
-    p_ser = Process(target=serial_worker, args=(send_queue, recv_queue, stop_event), daemon=True)
+    # p_ser = Process(target=serial_worker, args=(send_queue, recv_queue, stop_event), daemon=True)
 
     p_vis.start()
-    p_ser.start()
+    # p_ser.start()
 
     try:
         main_process()
@@ -461,5 +461,5 @@ if __name__ == "__main__":
         except:
             pass
         p_vis.join(timeout=1) 
-        p_ser.join(timeout=1)
+        # p_ser.join(timeout=1)
         print("all processes stopped")
